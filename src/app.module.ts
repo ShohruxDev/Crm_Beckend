@@ -6,6 +6,7 @@ import { CentersModule } from './modules/centers/centers.module.js';
 import { CreatorsModule } from './modules/creators/creators.module.js';
 import { PrismaModule } from './core/database/prisma.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { RedisModule } from './common/redis/redis.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -17,6 +18,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CentersModule,
     CreatorsModule,
     AuthModule,
+    RedisModule
   ],
 })
 export class AppModule {}

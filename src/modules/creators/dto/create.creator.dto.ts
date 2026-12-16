@@ -22,5 +22,9 @@ export class CreateCreatorDto{
     @ApiProperty()
     @IsNumber()
     center_id : number
+
+    @ApiProperty()
+    @IsNumber()
+    otp : number
 }
 
