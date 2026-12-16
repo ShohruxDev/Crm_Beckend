@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  active
+  inactive
+  freeze
+}
+
+enum Roles {
+  superadmin
+  admin
+  teacher
+  student
+  creator
+}
+
+enum Gender {
+  male
+  female
+}
+
+model Center {
+  id         Int       @id @default(autoincrement())
+  name       String
+  status     Status    @default(active)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  Creator    Creator[]
+  Branch     Branch[]
+
+  @@map("centers")
+}
+
+model Creator {
+  id         Int      @id @default(autoincrement())
+  fullname   String
+  phone      String   @unique
+  email      String   @unique
+  password   String
+  center_id  Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  center Center @relation(fields: [center_id], references: [id])
+
+  @@map("creators")
+}
+
+model Branch {
+  id         Int      @id @default(autoincrement())
+  name       String   @unique
+  phone      String   @unique
+  address    String
+  center_id  Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  center Center @relation(fields: [center_id], references: [id])
+  User   User[]
+
+  @@map("branches")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  fullname   String
+  phone      String   @unique
+  email      String   @unique
+  branch_id  Int
+  role       Roles
+  birth_date DateTime
+  gender     Gender
+  photo      String?
+  password   String
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  branch     Branch   @relation(fields: [branch_id], references: [id])
+
+  @@map("users")
+}
