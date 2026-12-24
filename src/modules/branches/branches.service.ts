@@ -14,7 +14,6 @@ export class BranchesService {
 
     constructor(private prisma: PrismaService) {}
 
-    // GET MY BRANCHES
     async getMyBranches(user: { center_id: number }) {
 
         const branches = await this.prisma.branch.findMany({
@@ -30,7 +29,6 @@ export class BranchesService {
         };
     }
 
-    // GET BRANCH BY ID
     async getBranchById(
         id: number,
         user: { center_id: number }
@@ -52,7 +50,6 @@ export class BranchesService {
         };
     }
 
-    // CREATE BRANCH
     async createBranch(
         payload: createBranchdto,
         user: { center_id: number }
@@ -88,7 +85,6 @@ export class BranchesService {
         };
     }
 
-    // UPDATE BRANCH
     async updateBranch(
         id: number,
         payload: UpdateBranchDto,
@@ -154,7 +150,6 @@ export class BranchesService {
         };
     }
 
-    // DELETE BRANCH
     async deleteBranch(
         id: number,
         user: { center_id: number }

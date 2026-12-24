@@ -31,14 +31,12 @@ import type { Request } from 'express';
 export class BranchesController {
     constructor(private readonly branchService: BranchesService) {}
 
-    // O'z markazidagi barcha branchlar
     @ApiOperation({ summary: 'Get my branches' })
     @Get('my')
     getMyBranches(@Req() req: Request) {
         return this.branchService.getMyBranches(req.user!);
     }
 
-    // Bitta branchni ID orqali olish
     @ApiOperation({ summary: 'Get branch by ID' })
     @Get(':id')
     getBranchById(
@@ -48,7 +46,6 @@ export class BranchesController {
         return this.branchService.getBranchById(id, req.user!);
     }
 
-    // Branch yaratish
     @ApiOperation({ summary: 'Create branch' })
     @Post()
     createBranch(
@@ -58,7 +55,6 @@ export class BranchesController {
         return this.branchService.createBranch(payload, req.user!);
     }
 
-    // Branch yangilash
     @ApiOperation({ summary: 'Update branch' })
     @Put(':id')
     updateBranch(
@@ -69,7 +65,6 @@ export class BranchesController {
         return this.branchService.updateBranch(id, payload, req.user!);
     }
 
-    // Branch o'chirish
     @ApiOperation({ summary: 'Delete branch' })
     @Delete(':id')
     deleteBranch(
