@@ -131,7 +131,6 @@ export class CoursesService {
     }
 
 
-    // GET ALL
     async getAll(user: UserPayload) {
         let branchIds: number[] = [];
 
@@ -167,7 +166,6 @@ export class CoursesService {
         };
     }
 
-    // PUT
     async updateCourse(
         id: number,
         payload: UpdateCourseDto,
@@ -181,10 +179,8 @@ export class CoursesService {
             throw new NotFoundException('Course not found');
         }
 
-        // Eski branch uchun ruxsatni tekshirish
         await this.checkBranch(user, existCourse.branch_id);
 
-        // Yangi branch berilgan bo'lsa, uni ham tekshirish
         if (payload.branch_id !== undefined) {
             await this.checkBranch(user, payload.branch_id);
         }
@@ -203,7 +199,6 @@ export class CoursesService {
         };
     }
 
-    // DELETE
     async deleteCourse(id: number, user: UserPayload) {
         const existCourse = await this.prisma.course.findUnique({
             where: { id }
