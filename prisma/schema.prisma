@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -26,14 +27,25 @@ enum Gender {
   female
 }
 
+enum WeekDays {
+  monday
+  tuesday
+  wednesday
+  thursday
+  friday
+  saturday
+  sunday
+}
+
 model Center {
-  id         Int       @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   name       String
-  status     Status    @default(active)
-  created_at DateTime  @default(now())
-  updated_at DateTime  @updatedAt
-  Creator    Creator[]
-  Branch     Branch[]
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  Creator Creator[]
+  Branch  Branch[]
 
   @@map("centers")
 }
@@ -64,8 +76,13 @@ model Branch {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
-  center Center @relation(fields: [center_id], references: [id])
-  User   User[]
+  center       Center         @relation(fields: [center_id], references: [id])
+  User         User[]
+  Course       Course[]
+  Room         Room[]
+  GroupStudent GroupStudent[]
+  Groupteacher Groupteacher[]
+  Group        Group[]
 
   @@map("branches")
 }
@@ -84,7 +101,100 @@ model User {
   status     Status   @default(active)
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-  branch     Branch   @relation(fields: [branch_id], references: [id])
+
+  branch       Branch         @relation(fields: [branch_id], references: [id])
+  GroupStudent GroupStudent[]
+  Groupteacher Groupteacher[]
 
   @@map("users")
+}
+
+model Course {
+  id              Int      @id @default(autoincrement())
+  name            String
+  branch_id       Int
+  duration_hourse Int
+  duration_month  Int
+  price           Decimal
+  description     String?
+  status          Status   @default(active)
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  branch Branch  @relation(fields: [branch_id], references: [id])
+  groups Group[]
+
+  @@unique([name, branch_id])
+  @@map("courses")
+}
+
+model Room {
+  id         Int      @id @default(autoincrement())
+  name       String
+  branch_id  Int
+  capasity   Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  branch Branch  @relation(fields: [branch_id], references: [id])
+  groups Group[]
+
+  @@unique([name, branch_id])
+  @@map("roomes")
+}
+
+model Group {
+  id         Int       @id @default(autoincrement())
+  name       String
+  course_id  Int
+  room_id    Int
+  branch_id  Int
+  week_days  WeekDays[]
+  start_time String
+  start_date DateTime
+  status     Status    @default(active)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  branch        Branch         @relation(fields: [branch_id], references: [id])
+  course        Course         @relation(fields: [course_id], references: [id])
+  room          Room           @relation(fields: [room_id], references: [id])
+  groupStudents GroupStudent[]
+  groupTeachers Groupteacher[]
+
+  @@map("groups")
+  @@unique([branch_id,name])
+}
+
+model Groupteacher {
+  id         Int      @id @default(autoincrement())
+  teacher_id Int
+  group_id   Int
+  branch_id  Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  teacher User   @relation(fields: [teacher_id], references: [id])
+  group   Group  @relation(fields: [group_id], references: [id])
+  branch  Branch @relation(fields: [branch_id], references: [id])
+
+  @@map("groupteachers")
+}
+
+model GroupStudent {
+  id         Int      @id @default(autoincrement())
+  student_id Int
+  group_id   Int
+  branch_id  Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  branch Branch @relation(fields: [branch_id], references: [id])
+  user   User   @relation(fields: [student_id], references: [id])
+  group  Group  @relation(fields: [group_id], references: [id])
+
+  @@map("groupstudents")
 }
